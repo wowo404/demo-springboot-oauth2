@@ -60,7 +60,7 @@ public class AuthorizationServer extends AuthorizationServerConfigurerAdapter {
                 .resourceIds("res1")
                 .authorizedGrantTypes("authorization_code", "refresh_token")
                 .scopes("all")
-                .redirectUris("http://localhost:8081/index.html");
+                .redirectUris("http://localhost:8082/index.html");
     }
 
     @Override
