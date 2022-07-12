@@ -4,13 +4,13 @@
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>org.liu</groupId>
-        <artifactId>demo-springboot-oauth2</artifactId>
+        <artifactId>demo-springboot-oauth2-old</artifactId>
         <version>1.0-SNAPSHOT</version>
     </parent>
     <artifactId>user-server</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>user-server</name>
-    <description>user server</description>
+
     <properties>
         <java.version>1.8</java.version>
     </properties>
