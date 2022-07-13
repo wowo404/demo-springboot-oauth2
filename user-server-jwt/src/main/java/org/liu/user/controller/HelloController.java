@@ -1,4 +1,4 @@
-package user.controller;
+package org.liu.user.controller;
 
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;

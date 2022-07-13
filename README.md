@@ -7,8 +7,7 @@
 
 ## WARING
 在spring cloud 2020.0.0版本之前，spring cloud，spring security，spring boot都有提供对oauth2的实现，
-分别为spring-cloud-starter-oauth2，spring-cloud-security，spring-security-oauth2-autoconfigure，
-spring-boot-starter-oauth2-client，spring-boot-starter-security，
+并且oauth2授权服务和资源服务的代码是一起的，
 从2020.0.0版本之后，spring将oauth2的实现统一到了spring security项目下，并在一段时间中移除了oauth2授权服务的实现，
 所以spring cloud自从2020.0.0（含）以上版本就移除了spring-cloud-security-dependencies依赖，
 从2020.0.0版本开始，无法引入spring-cloud-starter-oauth2，
@@ -27,9 +26,13 @@ spring-boot-starter-oauth2-client，spring-boot-starter-security，
     <groupId>org.springframework.cloud</groupId>
     <artifactId>spring-cloud-starter-oauth2</artifactId>
 </dependency>
-<dependency>
-    <groupId>org.springframework.cloud</groupId>
-    <artifactId>spring-cloud-security</artifactId>
-</dependency>
 `
+此依赖已包含了spring-cloud-starter-security（内部已依赖spring-cloud-security）、
+spring-security-oauth2-autoconfigure（内部已依赖spring-security-oauth2，spring-security-jwt）
+
 更多详细信息：http://www.javaboy.org/2020/0828/spring-security-oauth2.html
+
+## TODO
+- 删除token
+- 登出
+- 资源服务器取消授权

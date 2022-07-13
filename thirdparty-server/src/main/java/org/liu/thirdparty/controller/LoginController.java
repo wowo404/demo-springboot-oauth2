@@ -29,8 +29,8 @@ public class LoginController {
         MultiValueMap<String, String> map = new LinkedMultiValueMap<>();
         map.add("username", username);
         map.add("password", password);
-        map.add("client_secret", "123456");
         map.add("client_id", "javaboy");
+        map.add("client_secret", "123456");
         map.add("grant_type", "password");
         Map<String,String> resp = restTemplate.postForObject("http://localhost:8080/oauth/token", map, Map.class);
         System.out.println(resp);
