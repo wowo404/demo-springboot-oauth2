@@ -36,3 +36,4 @@ spring-security-oauth2-autoconfigure（内部已依赖spring-security-oauth2，s
 - 删除token
 - 登出
 - 资源服务器取消授权
+- 自定义认证和授权页面
