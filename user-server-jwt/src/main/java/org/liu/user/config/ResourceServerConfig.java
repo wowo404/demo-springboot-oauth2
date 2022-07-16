@@ -21,6 +21,7 @@ public class ResourceServerConfig extends ResourceServerConfigurerAdapter {
 
     @Override
     public void configure(ResourceServerSecurityConfigurer resources) throws Exception {
+        //未配置tokenService，默认使用的DefaultTokenServices
         resources.resourceId("res1").tokenStore(tokenStore);
     }
 

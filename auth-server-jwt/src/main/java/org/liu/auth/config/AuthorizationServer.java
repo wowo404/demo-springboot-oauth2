@@ -73,7 +73,9 @@ public class AuthorizationServer extends AuthorizationServerConfigurerAdapter {
 
     @Override
     public void configure(AuthorizationServerSecurityConfigurer security) throws Exception {
-        security.checkTokenAccess("permitAll()").allowFormAuthenticationForClients();
+        security.checkTokenAccess("isAuthenticated()")
+                //设置allowFormAuthenticationForClients=true，开启ClientCredentialsTokenEndpointFilter
+                .allowFormAuthenticationForClients();
     }
 
     @Override
@@ -97,6 +99,8 @@ public class AuthorizationServer extends AuthorizationServerConfigurerAdapter {
     public void configure(AuthorizationServerEndpointsConfigurer endpoints) throws Exception {
         endpoints.authorizationCodeServices(authorizationCodeServices())
                 //密码模式需要以下两个配置
-                .authenticationManager(authenticationManager).tokenServices(tokenServices());
+                //AuthorizationServerEndpointsConfigurer第567行
+                .authenticationManager(authenticationManager)
+                .tokenServices(tokenServices());
     }
 }

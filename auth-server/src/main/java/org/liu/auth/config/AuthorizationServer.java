@@ -48,8 +48,8 @@ public class AuthorizationServer extends AuthorizationServerConfigurerAdapter {
         DefaultTokenServices tokenServices = new DefaultTokenServices();
         tokenServices.setTokenStore(tokenStore);
         tokenServices.setClientDetailsService(clientDetailsService);
-        tokenServices.setSupportRefreshToken(true);
-        //如果client数据存储在数据库，可以在数据库中配置以下两个属性
+        //如果client数据存储在数据库，可以在数据库中配置以下三个属性
+//        tokenServices.setSupportRefreshToken(true);//如果authorized_grant_types字段的值包含refresh_token，就自动配置为true
 //        tokenServices.setAccessTokenValiditySeconds(60 * 60 * 2);
 //        tokenServices.setRefreshTokenValiditySeconds(60 * 60 * 24 * 3);
         return tokenServices;
