@@ -33,7 +33,6 @@ spring-security-oauth2-autoconfigure（内部已依赖spring-security-oauth2，s
 更多详细信息：http://www.javaboy.org/2020/0828/spring-security-oauth2.html
 
 ## TODO
-- 删除token
-- 登出
+- 退出登录
 - 资源服务器取消授权
 - 自定义认证和授权页面

@@ -50,8 +50,8 @@ public class AuthorizationServer extends AuthorizationServerConfigurerAdapter {
         tokenServices.setClientDetailsService(clientDetailsService);
         //如果client数据存储在数据库，可以在数据库中配置以下三个属性
 //        tokenServices.setSupportRefreshToken(true);//如果authorized_grant_types字段的值包含refresh_token，就自动配置为true
-//        tokenServices.setAccessTokenValiditySeconds(60 * 60 * 2);
-//        tokenServices.setRefreshTokenValiditySeconds(60 * 60 * 24 * 3);
+//        tokenServices.setAccessTokenValiditySeconds(60 * 60 * 2);//token有效期是2小时
+//        tokenServices.setRefreshTokenValiditySeconds(60 * 60 * 24 * 3);//刷新token有效期是3天
         return tokenServices;
     }
 
