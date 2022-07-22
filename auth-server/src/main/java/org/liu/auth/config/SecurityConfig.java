@@ -42,7 +42,6 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
     @Override
     protected void configure(HttpSecurity http) throws Exception {
         Oauth2LogoutSuccessHandler logoutSuccessHandler = new Oauth2LogoutSuccessHandler(tokenStore);
-        logoutSuccessHandler.setUseReferer(true);
         http.csrf().disable().formLogin().and().logout().logoutSuccessHandler(logoutSuccessHandler);
     }
 

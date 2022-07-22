@@ -18,8 +18,8 @@ import org.springframework.web.bind.annotation.RestController;
  **/
 @Deprecated
 @RequiredArgsConstructor
-@RestController
-@RequestMapping("token")
+//@RestController
+//@RequestMapping("token")
 public class TokenController {
 
     private final TokenStore tokenStore;
