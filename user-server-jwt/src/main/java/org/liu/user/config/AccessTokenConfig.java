@@ -24,6 +24,15 @@ public class AccessTokenConfig {
     JwtAccessTokenConverter jwtAccessTokenConverter() {
         JwtAccessTokenConverter converter = new JwtAccessTokenConverter();
         converter.setSigningKey(SIGNING_KEY);
+
+        //这个配置用在授权服务器端还是资源服务器端？
+//        DefaultUserAuthenticationConverter userAuthenticationConverter = new DefaultUserAuthenticationConverter();
+//        userAuthenticationConverter.setUserDetailsService();
+//
+//        DefaultAccessTokenConverter accessTokenConverter = new DefaultAccessTokenConverter();
+//        accessTokenConverter.setUserTokenConverter(userAuthenticationConverter);
+//        converter.setAccessTokenConverter(accessTokenConverter);
+
         return converter;
     }
 

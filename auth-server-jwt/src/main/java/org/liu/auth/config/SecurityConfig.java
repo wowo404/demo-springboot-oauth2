@@ -1,5 +1,7 @@
 package org.liu.auth.config;
 
+import org.liu.auth.security.CustomUserDetailsService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -16,6 +18,9 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 @Configuration
 public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
+    @Autowired
+    private CustomUserDetailsService customUserDetailsService;
+
     @Bean
     PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
@@ -23,14 +28,15 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
     @Override
     protected void configure(AuthenticationManagerBuilder auth) throws Exception {
-        auth.inMemoryAuthentication()
-                .withUser("liu")
-                .password(passwordEncoder().encode("123456"))
-                .roles("admin")
-                .and()
-                .withUser("test")
-                .password(passwordEncoder().encode("test"))
-                .roles("test");
+//        auth.inMemoryAuthentication()
+//                .withUser("liu")
+//                .password(passwordEncoder().encode("123456"))
+//                .roles("admin")
+//                .and()
+//                .withUser("test")
+//                .password(passwordEncoder().encode("test"))
+//                .roles("test");
+        auth.userDetailsService(customUserDetailsService);
     }
 
     @Override
