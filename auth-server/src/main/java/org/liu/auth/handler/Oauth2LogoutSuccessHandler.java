@@ -1,6 +1,7 @@
 package org.liu.auth.handler;
 
 import lombok.RequiredArgsConstructor;
+import org.justing.commons.enums.CommonCodeEnum;
 import org.justing.commons.model.Response;
 import org.justing.commons.util.JacksonUtil;
 import org.springframework.http.HttpHeaders;
@@ -39,7 +40,7 @@ public class Oauth2LogoutSuccessHandler extends HttpStatusReturningLogoutSuccess
         }
         response.setCharacterEncoding(StandardCharsets.UTF_8.name());
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
-        Response<Void> resp = Response.ok();
+        Response<Void> resp = Response.ok(CommonCodeEnum.LOGOUT_SUCCESS);
         response.getWriter().write(JacksonUtil.objectToString(resp));
         super.onLogoutSuccess(request, response, authentication);
     }
