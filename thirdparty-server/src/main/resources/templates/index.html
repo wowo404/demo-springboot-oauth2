@@ -7,21 +7,21 @@
 <body>
 你好，World！
 
-<!--<a href="http://localhost:8080/oauth/authorize?client_id=javaboy&response_type=code&scope=all&redirect_uri=http://localhost:8082/index.html">授权码模式</a>-->
-<a href="http://localhost:10086/api/auth-service/oauth/authorize?client=PC&client_id=browser&response_type=code&scope=all&redirect_uri=http://localhost:8082/index.html">授权码模式</a>
+<a href="http://localhost:8080/oauth/authorize?client_id=javaboy&response_type=code&scope=all&redirect_uri=http://localhost:8082/index.html">授权码模式</a>
+<!--<a href="http://localhost:10086/api/auth-service/oauth/authorize?client=PC&client_id=browser&response_type=code&scope=all&redirect_uri=http://localhost:8082/index.html">授权码模式</a>-->
 <h1 th:text="${msg}"></h1>
 
 <hr>
-<!--<a href="http://localhost:8080/oauth/authorize?client_id=javaboy&response_type=token&scope=all&redirect_uri=http://localhost:8082/index.html">简化模式</a>-->
-<a href="http://localhost:10086/api/auth-service/oauth/authorize?client_id=browser&response_type=token&scope=all&redirect_uri=http://localhost:8082/index.html">简化模式</a>
+<a href="http://localhost:8080/oauth/authorize?client_id=javaboy&response_type=token&scope=all&redirect_uri=http://localhost:8082/index.html">简化模式</a>
+<!--<a href="http://localhost:10086/api/auth-service/oauth/authorize?client_id=browser&response_type=token&scope=all&redirect_uri=http://localhost:8082/index.html">简化模式</a>-->
 <div id="div1"></div>
 
 <hr>
 <a th:href="@{/passwordLogin.html}">密码模式</a>
 
 <hr>
-<!--<a href="http://localhost:8080/logout">退出</a>-->
-<a href="http://localhost:10086/api/auth-service/logout">退出</a>
+<a href="http://localhost:8080/logout">退出</a>
+<!--<a href="http://localhost:10086/api/auth-service/logout">退出</a>-->
 </body>
 <script src="https://lib.sinaapp.com/js/jquery/3.1.0/jquery-3.1.0.min.js"></script>
 <script type="text/javascript">
@@ -31,34 +31,34 @@
         if (hash && hash.length > 0) {
             var params = hash.substring(1).split("&");
             var token = params[0].split("=");//[access_token,9fda1800-3b57-4d32-ad01-05ff700d44cc]
-            // $.ajax({
-            //     type: 'get',
-            //     headers: {
-            //         'Authorization': 'Bearer ' + token[1]
-            //     },
-            //     url: 'http://localhost:8081/admin/hello',
-            //     success: function (data) {
-            //         $("#div1").html(data)
-            //     }
-            // })
             $.ajax({
-                type: 'post',
+                type: 'get',
                 headers: {
                     'Authorization': 'Bearer ' + token[1]
                 },
-                contentType: 'application/json',
-                dataType: 'json',
-                data: {
-                    pageNum: 1,
-                    pageSize: 10,
-                    name: '',
-                    code: ''
-                },
-                url: 'http://localhost:10086/api/admin-service/role/pageList',
+                url: 'http://localhost:8081/admin/hello',
                 success: function (data) {
                     $("#div1").html(data)
                 }
             })
+            // $.ajax({
+            //     type: 'post',
+            //     headers: {
+            //         'Authorization': 'Bearer ' + token[1]
+            //     },
+            //     contentType: 'application/json',
+            //     dataType: 'json',
+            //     data: {
+            //         pageNum: 1,
+            //         pageSize: 10,
+            //         name: '',
+            //         code: ''
+            //     },
+            //     url: 'http://localhost:10086/api/admin-service/role/pageList',
+            //     success: function (data) {
+            //         $("#div1").html(data)
+            //     }
+            // })
         }
     })
 </script>

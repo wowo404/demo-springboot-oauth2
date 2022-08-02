@@ -10,8 +10,6 @@ import org.springframework.security.oauth2.config.annotation.web.configuration.E
 import org.springframework.security.oauth2.config.annotation.web.configurers.AuthorizationServerEndpointsConfigurer;
 import org.springframework.security.oauth2.config.annotation.web.configurers.AuthorizationServerSecurityConfigurer;
 import org.springframework.security.oauth2.provider.ClientDetailsService;
-import org.springframework.security.oauth2.provider.code.AuthorizationCodeServices;
-import org.springframework.security.oauth2.provider.code.InMemoryAuthorizationCodeServices;
 import org.springframework.security.oauth2.provider.token.AuthorizationServerTokenServices;
 import org.springframework.security.oauth2.provider.token.DefaultTokenServices;
 import org.springframework.security.oauth2.provider.token.TokenEnhancerChain;
@@ -44,10 +42,10 @@ public class AuthorizationServer extends AuthorizationServerConfigurerAdapter {
     @Autowired
     private CustomAdditionalInformation customAdditionalInformation;
 
-    @Bean
-    public AuthorizationCodeServices authorizationCodeServices() {
-        return new InMemoryAuthorizationCodeServices();
-    }
+//    @Bean
+//    public AuthorizationCodeServices authorizationCodeServices() {
+//        return new InMemoryAuthorizationCodeServices();
+//    }
 
     @Bean
     public AuthorizationServerTokenServices tokenServices() {
@@ -59,14 +57,18 @@ public class AuthorizationServer extends AuthorizationServerConfigurerAdapter {
 //        tokenServices.setAccessTokenValiditySeconds(60 * 60 * 2);
 //        tokenServices.setRefreshTokenValiditySeconds(60 * 60 * 24 * 3);
         TokenEnhancerChain chain = new TokenEnhancerChain();
-        chain.setTokenEnhancers(Arrays.asList(jwtAccessTokenConverter, customAdditionalInformation));
+        //自定义的TokenEnhancer一定要放在JwtAccessTokenConverter之前，不然资源服务器端无法获取出additionalInformation
+        //这是因为生成accessToken是在JwtAccessTokenConverter的enhance方法中
+        // 此方法会把additionalInformation的数据取出来和其他数据一起转成json格式字符串再encode
+        //encode结果就是accessToken
+        chain.setTokenEnhancers(Arrays.asList(customAdditionalInformation, jwtAccessTokenConverter));
         tokenServices.setTokenEnhancer(chain);
         return tokenServices;
     }
 
     @Override
     public void configure(AuthorizationServerSecurityConfigurer security) throws Exception {
-        security.checkTokenAccess("isAuthenticated()")
+        security.checkTokenAccess("permitAll()")
                 //设置allowFormAuthenticationForClients=true，开启ClientCredentialsTokenEndpointFilter
                 .allowFormAuthenticationForClients();
     }
@@ -90,7 +92,10 @@ public class AuthorizationServer extends AuthorizationServerConfigurerAdapter {
 
     @Override
     public void configure(AuthorizationServerEndpointsConfigurer endpoints) throws Exception {
-        endpoints.authorizationCodeServices(authorizationCodeServices())
+        endpoints
+                //默认使用InMemoryAuthorizationCodeServices
+//                .authorizationCodeServices(authorizationCodeServices())
+                .tokenStore(tokenStore)
                 //密码模式需要以下两个配置
                 //AuthorizationServerEndpointsConfigurer第567行
                 .authenticationManager(authenticationManager)
