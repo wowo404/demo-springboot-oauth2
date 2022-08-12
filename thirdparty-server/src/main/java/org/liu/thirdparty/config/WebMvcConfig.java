@@ -13,5 +13,6 @@ public class WebMvcConfig implements WebMvcConfigurer {
     @Override
     public void addViewControllers(ViewControllerRegistry registry) {
         registry.addViewController("/passwordLogin.html").setViewName("passwordLogin");
+        registry.addViewController("/passwordLoginCloud.html").setViewName("passwordLoginCloud");
     }
 }
