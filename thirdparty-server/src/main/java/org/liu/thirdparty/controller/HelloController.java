@@ -38,19 +38,41 @@ public class HelloController {
             MultiValueMap<String, String> map = new LinkedMultiValueMap<>();
             map.add("code", code);
             map.add("client_id", "javaboy");
-//            map.add("client_id", "browser");
             map.add("client_secret", "123456");
             map.add("redirect_uri", "http://localhost:8082/index.html");
             map.add("grant_type", "authorization_code");
             Map<String, String> resp = restTemplate.postForObject("http://localhost:8080/oauth/token", map, Map.class);
-//            Map<String, String> resp = restTemplate.postForObject("http://localhost:10086/auth-service/oauth/token", map, Map.class);
             System.out.println(resp);
             String access_token = resp.get("access_token");
             HttpHeaders headers = new HttpHeaders();
             headers.add("Authorization", "Bearer " + access_token);
             HttpEntity<Object> httpEntity = new HttpEntity<>(headers);
             ResponseEntity<String> entity = restTemplate.exchange("http://localhost:8081/admin/hello", HttpMethod.GET, httpEntity, String.class);
-//            ResponseEntity<String> entity = restTemplate.exchange("http://localhost:10086/admin-service/role/1", HttpMethod.GET, httpEntity, String.class);
+            model.addAttribute("msg", entity.getBody());
+        }
+        return "index";
+    }
+
+    @GetMapping("/index2.html")
+    public String index2(String code, Model model) {
+        if (code != null) {
+            HttpHeaders tokenHeaders = new HttpHeaders();
+            tokenHeaders.add("client", "PC");
+            tokenHeaders.add("tenant-id", "1");
+            MultiValueMap<String, String> map = new LinkedMultiValueMap<>();
+            map.add("code", code);
+            map.add("client_id", "thirdparty-app");
+            map.add("client_secret", "123456");
+            map.add("redirect_uri", "http://localhost:8082/index.html");
+            map.add("grant_type", "authorization_code");
+            HttpEntity<Object> tokenEntity = new HttpEntity<>(map, tokenHeaders);
+            ResponseEntity<Map> resp = restTemplate.exchange("http://localhost:10086/auth-service/oauth/token", HttpMethod.POST, tokenEntity, Map.class);
+            System.out.println(resp.getBody());
+            String access_token = String.valueOf(resp.getBody().get("access_token"));
+            HttpHeaders headers = new HttpHeaders();
+            headers.add("Authorization", "Bearer " + access_token);
+            HttpEntity<Object> httpEntity = new HttpEntity<>(headers);
+            ResponseEntity<String> entity = restTemplate.exchange("http://localhost:10086/admin-service/role/1", HttpMethod.GET, httpEntity, String.class);
             model.addAttribute("msg", entity.getBody());
         }
         return "index";

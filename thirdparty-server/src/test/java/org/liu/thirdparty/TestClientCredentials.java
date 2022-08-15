@@ -43,6 +43,29 @@ public class TestClientCredentials {
     }
 
     @Test
+    void testClientCredentialsPostToCloud() {
+        MultiValueMap<String, String> map = new LinkedMultiValueMap<>();
+        map.add("client_id", "frontend-wx");
+        map.add("client_secret", "123456");
+        map.add("grant_type", "client_credentials");
+        HttpHeaders tokenHeaders = new HttpHeaders();
+        tokenHeaders.add("client", "MINIAPP");
+        tokenHeaders.add("tenant-id", "1");
+        HttpEntity<Object> httpEntity = new HttpEntity<>(map, tokenHeaders);
+        ResponseEntity<Map> resp = restTemplate.exchange("http://127.0.0.1:10086/auth-service/oauth/token", HttpMethod.POST, httpEntity, Map.class);
+        System.out.println(resp.getBody());
+
+        String access_token = String.valueOf(resp.getBody().get("access_token"));
+        HttpHeaders headers = new HttpHeaders();
+        headers.add("Authorization", "Bearer " + access_token);
+        headers.add("client", "MINIAPP");
+        headers.add("tenant-id", "1");
+        HttpEntity<Object> httpEntity1 = new HttpEntity<>(headers);
+        ResponseEntity<String> entity = restTemplate.exchange("http://127.0.0.1:10086/wx-service/wxUser/1", HttpMethod.GET, httpEntity1, String.class);
+        System.out.println(entity.getBody());
+    }
+
+    @Test
     void testRefreshToken() {
         MultiValueMap<String, String> map = new LinkedMultiValueMap<>();
         map.add("client_id", "javaboy");
@@ -56,8 +79,8 @@ public class TestClientCredentials {
 
     @Test
     void testCheckToken() {
-        String access_token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOlsicmVzMSJdLCJzY29wZSI6WyJhbGwiXSwiZXhwIjoxNjU5MzQ2ODA3LCJqdGkiOiJhMTNhYTNjOS1kY2RmLTQ1ZGYtYTBkMC1lNTM3ZjBmMjI3NzQiLCJjbGllbnRfaWQiOiJqYXZhYm95In0.z6yD7u4VcI4o0VdzPDHVNTdGetU1kCZu6AtVtfVxNXA";
-        String url = "http://localhost:8080/oauth/check_token?token=" + access_token;
+        String access_token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOlsiY2xvdWQtcHJvZHVjdCIsImNsb3VkLXNlYXJjaCIsImNsb3VkLWFkbWluIiwiY2xvdWQtd3giLCJjbG91ZC1wdWJsaWMiLCJjbG91ZC1vcmRlciJdLCJzY29wZSI6WyJhbGwiXSwiZXhwIjoxNjYwNTQyNDc5LCJqdGkiOiJlYWRlOTUyOC0wYmVjLTRhZTUtOWYzNC0wYjZkNDllZjMwZWEiLCJjbGllbnRfaWQiOiJmcm9udGVuZC13eCJ9.oftqedvf6byhZPZXd8orx3O5p_xPWEBr2n7gEyr_S2Y";
+        String url = "http://127.0.0.1:10086/auth-service/oauth/check_token?token=" + access_token;
         Map<String, String> map = restTemplate.getForObject(url, Map.class);
         System.out.println(map);
     }
