@@ -1,6 +1,7 @@
 package org.liu.user.controller;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.provider.OAuth2Authentication;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -17,11 +18,18 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class HelloController {
 
+    @PreAuthorize("#oauth2.hasAnyScope('test')")
     @GetMapping("/hello")
     public String hello() {
         return "hello";
     }
 
+    /**
+     * oauth2扩展了PreAuthorize注解
+     * @param authorization
+     * @return
+     */
+    @PreAuthorize("#oauth2.hasAnyScope('test')")
     @GetMapping("/admin/hello")
     public String admin(@RequestHeader("Authorization") String authorization) {
         System.out.println(authorization);
