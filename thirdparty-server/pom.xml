@@ -9,8 +9,7 @@
     </parent>
     <artifactId>thirdparty-server</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>thirdparty-server</name>
-    <description>thirdparty server</description>
+
     <properties>
         <java.version>1.8</java.version>
     </properties>

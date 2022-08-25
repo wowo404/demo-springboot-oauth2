@@ -18,18 +18,17 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class HelloController {
 
-    @PreAuthorize("#oauth2.hasAnyScope('test')")
+    /**
+     * oauth2扩展了PreAuthorize注解
+     *
+     * @return
+     */
+    @PreAuthorize("#oauth2.hasAnyScope('test')")//此处定义的scope为test，当前数据库中配置的javaboy这个client的scope是all，所以无法访问此接口
     @GetMapping("/hello")
     public String hello() {
         return "hello";
     }
 
-    /**
-     * oauth2扩展了PreAuthorize注解
-     * @param authorization
-     * @return
-     */
-    @PreAuthorize("#oauth2.hasAnyScope('test')")
     @GetMapping("/admin/hello")
     public String admin(@RequestHeader("Authorization") String authorization) {
         System.out.println(authorization);
