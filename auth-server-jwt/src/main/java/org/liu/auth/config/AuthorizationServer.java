@@ -68,7 +68,7 @@ public class AuthorizationServer extends AuthorizationServerConfigurerAdapter {
 
     @Override
     public void configure(AuthorizationServerSecurityConfigurer security) throws Exception {
-        security.checkTokenAccess("permitAll()")
+        security.tokenKeyAccess("permitAll()").checkTokenAccess("isAuthenticated()")
                 //设置allowFormAuthenticationForClients=true，开启ClientCredentialsTokenEndpointFilter
                 .allowFormAuthenticationForClients();
     }
