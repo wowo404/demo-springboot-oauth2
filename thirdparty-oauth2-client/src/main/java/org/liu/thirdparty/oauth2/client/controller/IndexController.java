@@ -25,7 +25,7 @@ public class IndexController {
         return resp;
     }
 
-    @GetMapping("/hello")
+    @GetMapping({"/", "/hello"})
     public String hello() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         return authentication.getName() + Arrays.toString(authentication.getAuthorities().toArray());
