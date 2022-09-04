@@ -15,6 +15,7 @@ import org.springframework.security.oauth2.client.OAuth2RestTemplate;
 import org.springframework.security.oauth2.client.resource.OAuth2ProtectedResourceDetails;
 import org.springframework.security.oauth2.client.token.AccessTokenProvider;
 import org.springframework.security.oauth2.client.token.AccessTokenProviderChain;
+import org.springframework.security.oauth2.client.token.DefaultRequestEnhancer;
 import org.springframework.security.oauth2.client.token.grant.client.ClientCredentialsAccessTokenProvider;
 import org.springframework.security.oauth2.client.token.grant.client.ClientCredentialsResourceDetails;
 import org.springframework.security.oauth2.client.token.grant.code.AuthorizationCodeAccessTokenProvider;
@@ -36,10 +37,6 @@ public class Oauth2ClientConfig {
     @Value("${security.oauth2.client.grant-type}")
     private String grantType;
 
-    private AccessTokenProvider accessTokenProvider = new AccessTokenProviderChain(Arrays.<AccessTokenProvider>asList(
-            new AuthorizationCodeAccessTokenProvider(), new ImplicitAccessTokenProvider(),
-            new ResourceOwnerPasswordAccessTokenProvider(), new ClientCredentialsAccessTokenProvider()));
-
     @Bean
     public OAuth2RestTemplate oAuth2RestTemplate(UserInfoRestTemplateFactory userInfoRestTemplateFactory) {
         return userInfoRestTemplateFactory.getUserInfoRestTemplate();
@@ -47,6 +44,13 @@ public class Oauth2ClientConfig {
 
     @Bean
     public UserInfoRestTemplateCustomizer restTemplateCustomizer() {
+        DefaultRequestEnhancer requestEnhancer = new DefaultRequestEnhancer();
+        requestEnhancer.setParameterIncludes(Arrays.asList("username", "password"));
+        ResourceOwnerPasswordAccessTokenProvider passwordProvider = new ResourceOwnerPasswordAccessTokenProvider();
+        passwordProvider.setTokenRequestEnhancer(requestEnhancer);
+        AccessTokenProvider accessTokenProvider = new AccessTokenProviderChain(Arrays.<AccessTokenProvider>asList(
+                new AuthorizationCodeAccessTokenProvider(), new ImplicitAccessTokenProvider(),
+                passwordProvider, new ClientCredentialsAccessTokenProvider()));
         return template -> template.setAccessTokenProvider(accessTokenProvider);
     }
 
@@ -74,8 +78,8 @@ public class Oauth2ClientConfig {
     @Bean
     public UserInfoRestTemplateFactory userInfoRestTemplateFactory(
             ObjectProvider<List<UserInfoRestTemplateCustomizer>> customizers,
-            @Qualifier("passwordResourceDetails") ObjectProvider<OAuth2ProtectedResourceDetails> passwordResourceDetails,
             @Qualifier("oauth2RemoteResource") ObjectProvider<OAuth2ProtectedResourceDetails> oauth2RemoteResource,
+            @Qualifier("passwordResourceDetails") ObjectProvider<OAuth2ProtectedResourceDetails> passwordResourceDetails,
             @Qualifier("implicitResourceDetails") ObjectProvider<OAuth2ProtectedResourceDetails> implicitResourceDetails,
             @Qualifier("clientCredentialsResourceDetails") ObjectProvider<OAuth2ProtectedResourceDetails> clientCredentialsResourceDetails,
             ObjectProvider<OAuth2ClientContext> oauth2ClientContext) {
