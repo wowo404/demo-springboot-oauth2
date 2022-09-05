@@ -44,34 +44,34 @@
         if (hash && hash.length > 0) {
             var params = hash.substring(1).split("&");
             var token = params[0].split("=");//[access_token,9fda1800-3b57-4d32-ad01-05ff700d44cc]
-            // $.ajax({
-            //     type: 'get',
-            //     headers: {
-            //         'Authorization': 'Bearer ' + token[1]
-            //     },
-            //     url: 'http://localhost:8081/admin/hello',
-            //     success: function (data) {
-            //         $("#div1").html(data)
-            //     }
-            // })
             $.ajax({
-                type: 'post',
+                type: 'get',
                 headers: {
                     'Authorization': 'Bearer ' + token[1]
                 },
-                contentType: 'application/json',
-                dataType: 'json',
-                data: JSON.stringify({
-                    pageNum: 1,
-                    pageSize: 10,
-                    name: '',
-                    code: ''
-                }),
-                url: 'http://localhost:10086/admin-service/role/pageList',
+                url: 'http://localhost:8081/admin/hello',
                 success: function (data) {
-                    $("#div2").html(data)
+                    $("#div1").html(data)
                 }
             })
+            // $.ajax({
+            //     type: 'post',
+            //     headers: {
+            //         'Authorization': 'Bearer ' + token[1]
+            //     },
+            //     contentType: 'application/json',
+            //     dataType: 'json',
+            //     data: JSON.stringify({
+            //         pageNum: 1,
+            //         pageSize: 10,
+            //         name: '',
+            //         code: ''
+            //     }),
+            //     url: 'http://localhost:10086/admin-service/role/pageList',
+            //     success: function (data) {
+            //         $("#div2").html(data)
+            //     }
+            // })
         }
     })
 </script>
