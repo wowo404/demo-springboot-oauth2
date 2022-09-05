@@ -1,6 +1,13 @@
 # springboot集成旧版本的oauth2
 
-## 版本
+## 版本说明
+- spring之前有个Spring Security OAuth项目（即spring-security-oauth2）和Spring Security OAuth Boot 2 auto-configuration项目（即spring-security-oauth2-autoconfigure）
+- 2022.06.01发布了这两个项目已结束生命周期的blog：https://spring.io/blog/2022/06/01/spring-security-oauth-reaches-end-of-life
+- spring-cloud-starter-oauth2，当前最新版本2.2.5.RELEASE，最后发布时间2021.04.22
+- spring-security-oauth2-autoconfigure，当前最新版本2.6.8，发布时间是2022.05.20
+- spring-security-oauth2，当前最新版本2.5.2.RELEASE，发布时间是2022.04.21
+
+## 当前项目的版本
 - springboot：2.2.6.RELEASE
 - spring-cloud-starter-oauth2：2.2.5.RELEASE
 - spring-cloud-security：2.2.5.RELEASE
